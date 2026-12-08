@@ -56,5 +56,29 @@ print(   number_vertices(G) == 6
 and number_vertices(g2ref) == 6
 and number_vertices(g3ref) == 7)
 
+reach = parse_graph("data/reach.csv")
+try:
+    from IPython.display import display
+    from data.graphs import to_graphviz
+    with open("data/reach.json") as f:
+        reach = json.load(f)
+    display(to_graphviz(reach, "neato"))
+except Exception as exc:
+    print("graphical output not available, but no worries....")
+    # print(f"{type(exc)}: {exc}")
 
-def reachables(graph, s):
+def reachables(graph,s):
+    visites = set()
+    for sommet in graph[s]:
+        visites.add(sommet)
+        for fils in graph[sommet]:
+            if fils  not in visites:
+                visites.add(fils)
+    return visites
+
+# pour le debug
+
+for s in reach:
+    print(f"depuis {s} → {reachables(reach, s)}")
+
+
