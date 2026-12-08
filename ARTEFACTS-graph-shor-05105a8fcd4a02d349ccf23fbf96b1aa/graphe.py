@@ -105,3 +105,46 @@ for (vertex, expected_reachables) in G_expected_reachables:
         print(f"ERROR since {vertex}: found {computed} != {expected_reachables}")
     else:
         print(f"OK since {vertex} → {computed}")
+
+
+def shortest_distance(graph, v1, v2):
+
+    # initialisation
+    # on se définit une variable locale à la fonction
+    # qui matérialise le marquage
+
+    visited = {v1: 0}
+
+    # ensuite on fait une boucle jusqu'à ce qu'une certaine condition soit remplie
+    # souvenez-vous qu'on peut sortir d'un while avec 'break' - ou aussi 'return' d'ailleurs
+    while True:
+
+        # on va calculer les arêtes qui font partie de la bordure
+        edges = set()
+
+        # on énumère toutes les arêtes, et on ajoute dans
+        # edges celles qui satisfont le critère
+        for sommet in visited:
+            for d, w in adj.items():
+              if d not in visited:
+                 visited[d] = w
+                 edges.add((d,w))
+                 
+         
+
+        # si on n'a aucune arête c'est que c'est raté
+        if not edges:
+            return
+
+        # sinon on trouve la meilleure
+        shortest_length = math.inf
+        shortest_vertex = None
+        for edge in edges:
+            ... # trouver la plus courte
+                # et mémoriser le sommet correspondant
+
+        # marquer le sommet correspondant
+
+        # regarder si c'est le sommet 
+        if shortest_vertex == v2:
+            return ...
