@@ -69,11 +69,14 @@ except Exception as exc:
 
 def reachables(graph,s):
     visites = set()
-    for sommet in graph[s]:
+    a_visiter = {s}
+    while a_visiter:
+        sommet = a_visiter.pop()
         visites.add(sommet)
-        for fils in graph[sommet]:
-            if fils  not in visites:
-                visites.add(fils)
+        for voisin in graph[sommet]:
+            if voisin not in visites:
+                a_visiter.add(voisin)
+
     return visites
 
 # pour le debug
@@ -81,4 +84,24 @@ def reachables(graph,s):
 for s in reach:
     print(f"depuis {s} → {reachables(reach, s)}")
 
+# pareil sur le graphe témoin du départ
+# on énumère à la main les sommets à tester 
+# et les résultats attendus
 
+G_expected_reachables = [
+    ('a', {'a', 'b', 'c', 'd', 'e', 'f'}),
+    ('b', {'b', 'd', 'e', 'f'}),
+    ('c', {'c', 'd', 'e', 'f'}),
+    ('d', {'d', 'e', 'f'}),
+    ('e', {'e', 'f'}),
+    ('f', {'f'}),
+]
+
+# on vérifie pour chacun qu'on
+# obtient bien le résultat attendu
+for (vertex, expected_reachables) in G_expected_reachables:
+    computed = reachables(G, vertex)
+    if computed != expected_reachables:
+        print(f"ERROR since {vertex}: found {computed} != {expected_reachables}")
+    else:
+        print(f"OK since {vertex} → {computed}")
