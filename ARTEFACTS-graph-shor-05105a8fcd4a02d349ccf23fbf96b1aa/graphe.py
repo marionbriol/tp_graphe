@@ -1,4 +1,4 @@
-
+import math
 
 def parse_graph(filename):
     dic = {}
@@ -124,11 +124,10 @@ def shortest_distance(graph, v1, v2):
 
         # on énumère toutes les arêtes, et on ajoute dans
         # edges celles qui satisfont le critère
-        for sommet in visited:
+        for s, adj in G.items():
             for d, w in adj.items():
-              if d not in visited:
-                 visited[d] = w
-                 edges.add((d,w))
+              if s in visited and d not in visited:
+                 edges.add((s,visited[s] + w,d))
                  
          
 
@@ -140,11 +139,23 @@ def shortest_distance(graph, v1, v2):
         shortest_length = math.inf
         shortest_vertex = None
         for edge in edges:
-            ... # trouver la plus courte
-                # et mémoriser le sommet correspondant
+            if edge[1] < shortest_length:
+                shortest_length = edge[1] # trouver la plus courte
+                shortest_vertex = edge[2]# et mémoriser le sommet correspondant
 
         # marquer le sommet correspondant
-
+        visited[shortest_vertex] = shortest_length
         # regarder si c'est le sommet 
         if shortest_vertex == v2:
-            return ...
+            return visited[shortest_vertex]
+
+
+print(shortest_distance(G, 'a', 'f') == 23)
+print(shortest_distance(G, 'a', 'e') == 20)
+print(shortest_distance(G, 'a', 'e') == 20)
+
+G2 = parse_graph('data/graph-2.csv')
+
+G2
+shortest_distance(G2, 'v1', 'v6')
+
